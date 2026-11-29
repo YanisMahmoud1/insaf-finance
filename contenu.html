@@ -7,13 +7,13 @@
 <meta name="description" content="Vidéos, e-books, articles — tout ce qu'il te faut pour progresser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/insaf-finance/assets/favicon-9lpOc95X.png">
-<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/insaf-finance/assets/contenu-CcUyuoqc.js"></script>
-  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-EbYwgvk4.js">
-  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/videos-C-2F7E_O.js">
-  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-vadVZBhi.css">
+<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
+  <script type="module" crossorigin src="/insaf-finance/assets/contenu-BQc5RwG9.js"></script>
+  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-Da5aYeCb.js">
+  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/videos-DlvitDTn.js">
+  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-CL2O-34d.css">
 </head>
 <body data-page="contenu">
 
@@ -100,13 +100,15 @@
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v12H3z" stroke="#33CAC2" stroke-width="1.7" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" stroke="#33CAC2" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </span>
         <div>
-          <h3>Chaque semaine, un tip finance dans ta boîte mail.</h3>
+          <h3>Abonne-toi à la newsletter INSAF Finance</h3>
         </div>
       </div>
-      <form class="newsletter-form">
-        <input type="email" required placeholder="ton@email.com" aria-label="Adresse email">
-        <button type="submit" class="btn btn-gold">Je m'abonne</button>
-      </form>
+      <form class="newsletter-form" data-source="contenu">
+      <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+      <input type="text" name="lastName" required placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+      <input type="email" name="email" required placeholder="ton@email.com" aria-label="Adresse email" autocomplete="email">
+      <button type="submit" class="btn btn-gold">Je m'abonne</button>
+    </form>
     </div>
   </div>
 </section>
@@ -131,13 +133,14 @@
       </nav>
       <div class="footer-social">
         <a href="https://www.instagram.com/insaf_finance/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
-        <a href="https://x.com/InsafFinance" target="_blank" rel="noopener" aria-label="X">𝕏</a>
-        <a href="https://www.youtube.com/@ParlonsFinanceIslamique" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
         <a href="https://www.linkedin.com/in/yanis-mahmoud/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <!-- TODO: remplacer # par le lien de la chaîne YouTube INSAF Finance -->
+        <a href="#" class="social-pill" aria-label="Chaîne YouTube INSAF Finance"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>INSAF Finance</a>
+        <a href="https://www.youtube.com/@ParlonsFinanceIslamique" target="_blank" rel="noopener" class="social-pill" aria-label="Chaîne YouTube Parlons Finance Islamique"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Parlons Finance Islamique</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 INSAF Finance</span>
+      <span>© 2026 INSAF Finance</span>
     </div>
   </div>
 </footer>
@@ -146,13 +149,15 @@
   <div class="modal">
     <button class="modal-close" aria-label="Fermer">×</button>
     <h3 id="ebook-modal-title">Télécharger l'e-book</h3>
-    <p>Entre ton email pour recevoir ton e-book. Tu recevras aussi nos conseils finance chaque semaine.</p>
+    <p>Indique ton prénom, ton nom et ton email pour recevoir ton e-book.</p>
     <form>
-      <input type="email" required placeholder="ton@email.com" aria-label="Adresse email">
+      <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+      <input type="text" name="lastName" required placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+      <input type="email" name="email" required placeholder="ton@email.com" aria-label="Adresse email" autocomplete="email">
       <button type="submit" class="btn btn-gold btn-block">Recevoir mon e-book</button>
     </form>
   </div>
 </div>
-
+
 </body>
 </html>
