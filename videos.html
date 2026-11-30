@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contenu vidéo — INSAF Finance</title>
+<title>Vidéos — INSAF Finance</title>
 <meta name="description" content="Décryptages clairs sur la gestion de patrimoine et la finance islamique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/insaf-finance/assets/favicon-9lpOc95X.png">
-<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/insaf-finance/assets/main-YkLc4LZf.js"></script>
-  <script type="module" crossorigin src="/insaf-finance/assets/videos-DlvitDTn.js"></script>
-  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-C7LnI1ld.css">
+<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
+  <script type="module" crossorigin src="/insaf-finance/assets/videos-B5TWMEGA.js"></script>
+  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-DMBoxFfe.js">
+  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/youtube-BJnpsmNd.js">
+  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-D8xaiYwK.css">
 </head>
 <body data-page="videos">
 
@@ -26,7 +27,7 @@
     </a>
     <nav class="nav-links">
       <a href="index.html" data-page="accueil">Accueil</a>
-      <a href="videos.html" data-page="videos">Contenu vidéo</a>
+      <a href="videos.html" data-page="videos">Vidéos</a>
       <a href="contenu.html" data-page="contenu">Contenu</a>
       <a href="outils.html" data-page="outils">Outils</a>
       <a href="contact.html" data-page="contact">Contact</a>
@@ -38,34 +39,53 @@
   </div>
 </header>
 
-<section class="hero-compact">
+<section class="hero hero-videos">
+  <video class="hero-video" autoplay muted loop playsinline poster="/insaf-finance/assets/videos-bg-Di_Gn43a.webp">
+    <source src="/insaf-finance/assets/videos-bg-DPCMziej.mp4" type="video/mp4">
+  </video>
   <div class="container">
-    <span class="eyebrow">Vidéos</span>
-    <h1>Contenu vidéo</h1>
-    <p class="section-sub">Décryptages clairs sur la gestion de patrimoine et la finance islamique.</p>
+    <div class="hero-copy hero-text-in hero-copy-centered">
+      <h1>Vidéos</h1>
+    </div>
   </div>
 </section>
 
 <section class="video-section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Parlons Finance Islamique</span>
       <h2 class="section-title">Les dernières vidéos</h2>
     </div>
-    <div class="video-grid" id="videos-page-videos" data-video-container data-count="9"></div>
+    <div class="video-grid" id="latest-videos"></div>
+    <div class="more-wrap"><button class="btn btn-outline" type="button" id="latest-more" hidden>Voir plus</button></div>
   </div>
 </section>
 
-<section class="cta-card-section">
+<section class="channels-section">
   <div class="container">
-    <div class="cta-card reveal">
-      <h2>Retrouve-nous sur YouTube</h2>
-      <p>Abonne-toi pour ne manquer aucune vidéo.</p>
-      <div class="channel-links">
-        <a href="https://www.youtube.com/@ParlonsFinanceIslamique" target="_blank" rel="noopener" class="btn btn-primary">Parlons Finance Islamique →</a>
-        <a href="https://www.youtube.com/@InsafFinance" target="_blank" rel="noopener" class="btn btn-outline">INSAF Finance →</a>
-      </div>
+  <div class="channel-box reveal" data-channel-box="insaf">
+    <div class="channel-head">
+      <h2 class="channel-title">INSAF Finance</h2>
+      <a href="https://www.youtube.com/@InsafFinance" target="_blank" rel="noopener" class="read-more">Voir la chaîne →</a>
     </div>
+    <div class="video-grid" data-channel-grid></div>
+    <div class="more-wrap"><button class="btn btn-outline" type="button" data-channel-more hidden>Voir plus</button></div>
+    <div class="playlists" data-playlists hidden>
+      <h3 class="playlists-title">Playlists</h3>
+      <div class="video-grid" data-playlist-grid></div>
+    </div>
+  </div>
+  <div class="channel-box reveal" data-channel-box="pfi">
+    <div class="channel-head">
+      <h2 class="channel-title">Parlons Finance Islamique</h2>
+      <a href="https://www.youtube.com/@ParlonsFinanceIslamique" target="_blank" rel="noopener" class="read-more">Voir la chaîne →</a>
+    </div>
+    <div class="video-grid" data-channel-grid></div>
+    <div class="more-wrap"><button class="btn btn-outline" type="button" data-channel-more hidden>Voir plus</button></div>
+    <div class="playlists" data-playlists hidden>
+      <h3 class="playlists-title">Playlists</h3>
+      <div class="video-grid" data-playlist-grid></div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -83,7 +103,7 @@
       </div>
       <nav class="footer-links">
         <a href="index.html">Accueil</a>
-        <a href="videos.html">Contenu vidéo</a>
+        <a href="videos.html">Vidéos</a>
         <a href="contenu.html">Contenu</a>
         <a href="outils.html">Outils</a>
         <a href="contact.html">Contact</a>
@@ -101,6 +121,6 @@
   </div>
 </footer>
 
-
+
 </body>
 </html>
