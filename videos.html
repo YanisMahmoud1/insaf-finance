@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/insaf-finance/assets/favicon-9lpOc95X.png">
-<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/insaf-finance/assets/videos-B5TWMEGA.js"></script>
-  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-DMBoxFfe.js">
+<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
+  <script type="module" crossorigin src="/insaf-finance/assets/videos-CSJSNdzU.js"></script>
+  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-DkPTRaJR.js">
   <link rel="modulepreload" crossorigin href="/insaf-finance/assets/youtube-BJnpsmNd.js">
-  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-D8xaiYwK.css">
+  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-DCsoGXUx.css">
 </head>
 <body data-page="videos">
 
@@ -46,11 +46,33 @@
   <div class="container">
     <div class="hero-copy hero-text-in hero-copy-centered">
       <h1>Vidéos</h1>
+      <p class="hero-sub">Décryptages clairs sur la gestion de patrimoine et la finance islamique.</p>
+      <div class="hero-ctas">
+        <a href="#latest" class="btn btn-primary btn-lg">Voir les dernières vidéos ↓</a>
+        <a href="#newsletter" class="btn btn-outline btn-lg">Être prévenu des sorties</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="video-section">
+<section class="video-intro">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Au programme</h2>
+      <p class="section-sub">Des explications claires, sans jargon, et des invités qui partagent leur expérience, pour comprendre et passer à l'action.</p>
+    </div>
+    <ul class="topic-chips reveal">
+      <li>Gestion de patrimoine</li>
+      <li>Finance islamique</li>
+      <li>Investissement</li>
+      <li>Fiscalité</li>
+      <li>Transmission</li>
+      <li>Entrepreneuriat</li>
+    </ul>
+  </div>
+</section>
+
+<section class="video-section" id="latest">
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title">Les dernières vidéos</h2>
@@ -64,7 +86,10 @@
   <div class="container">
   <div class="channel-box reveal" data-channel-box="insaf">
     <div class="channel-head">
-      <h2 class="channel-title">INSAF Finance</h2>
+      <div>
+        <h2 class="channel-title">INSAF Finance</h2>
+        <p class="channel-desc">Démocratiser la finance éthique à inspiration islamique : investir, transmettre, fructifier.</p>
+      </div>
       <a href="https://www.youtube.com/@InsafFinance" target="_blank" rel="noopener" class="read-more">Voir la chaîne →</a>
     </div>
     <div class="video-grid" data-channel-grid></div>
@@ -76,7 +101,10 @@
   </div>
   <div class="channel-box reveal" data-channel-box="pfi">
     <div class="channel-head">
-      <h2 class="channel-title">Parlons Finance Islamique</h2>
+      <div>
+        <h2 class="channel-title">Parlons Finance Islamique</h2>
+        <p class="channel-desc">Le podcast de la finance islamique : des entretiens avec des experts, des entrepreneurs et des acteurs de la gestion de patrimoine.</p>
+      </div>
       <a href="https://www.youtube.com/@ParlonsFinanceIslamique" target="_blank" rel="noopener" class="read-more">Voir la chaîne →</a>
     </div>
     <div class="video-grid" data-channel-grid></div>
@@ -86,6 +114,28 @@
       <div class="video-grid" data-playlist-grid></div>
     </div>
   </div>
+  </div>
+</section>
+
+<section id="newsletter" style="padding: 40px 0 88px;">
+  <div class="newsletter compact">
+    <div class="container">
+      <div class="newsletter-text">
+        <span class="newsletter-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v12H3z" stroke="#33CAC2" stroke-width="1.7" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" stroke="#33CAC2" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <h3>Sois prévenu de la sortie des prochaines vidéos</h3>
+          <p class="newsletter-sub">Abonne-toi à la newsletter INSAF Finance.</p>
+        </div>
+      </div>
+      <form class="newsletter-form" data-source="videos">
+        <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+        <input type="text" name="lastName" required placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+        <input type="email" name="email" required placeholder="ton@email.com" aria-label="Adresse email" autocomplete="email">
+        <button type="submit" class="btn btn-gold">Je m'abonne</button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -121,6 +171,6 @@
   </div>
 </footer>
 
-
+
 </body>
 </html>
