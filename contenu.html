@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contenu — INSAF Finance</title>
-<meta name="description" content="E-book, articles — tout ce qu'il te faut pour progresser.">
+<title>Contenu | INSAF Finance</title>
+<meta name="description" content="Un e-book à garder et des articles pour creuser, à lire quand tu veux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/insaf-finance/assets/favicon-9lpOc95X.png">
-<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/insaf-finance/assets/contenu-D3uw5r8-.js"></script>
-  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-D_O9t5XP.js">
-  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-DkOmAxq6.css">
+<link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
+  <script type="module" crossorigin src="/insaf-finance/assets/main-5PSlQWu3.js"></script>
+  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-DIHZ4ObX.css">
 </head>
 <body data-page="contenu">
 
@@ -38,22 +37,27 @@
   </div>
 </header>
 
-<section class="hero-compact has-grain">
-  <span class="blob blob-green" style="width:180px;height:180px;top:-40px;left:-60px;"></span>
-  <span class="blob blob-cyan" style="width:150px;height:150px;bottom:-50px;right:0;"></span>
+<section class="hero hero-contenu">
+  <video class="hero-video" autoplay muted loop playsinline poster="/insaf-finance/assets/contenu-bg-CZQmgFDp.webp">
+    <source src="/insaf-finance/assets/contenu-bg-Chvxas8o.mp4" type="video/mp4">
+  </video>
   <div class="container">
-    <span class="eyebrow">Bibliothèque</span>
-    <h1>Le contenu INSAF</h1>
-    <p class="section-sub">E-book, articles — tout ce qu'il te faut pour progresser.</p>
+    <div class="hero-copy hero-text-in hero-copy-centered">
+      <h1>Le contenu INSAF</h1>
+      <p class="hero-sub">Un e-book à garder et des articles pour creuser, à lire quand tu veux.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-primary btn-lg" data-ebook="Guide de l'investisseur musulman débutant">Télécharger l'e-book</button>
+        <a href="#articles" class="btn btn-outline btn-lg">Lire les articles</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="resources">
   <div class="container">
     <div class="resources-grid">
-      <div class="resource-col">
+      <div class="resource-col" id="ebook">
         <div class="resource-head reveal">
-          <span class="eyebrow">Ressources</span>
           <h2 class="section-title">E-book</h2>
         </div>
         <!-- TODO: remplacer titre, description et couverture par l'e-book réel -->
@@ -70,13 +74,39 @@
         </div>
       </div>
 
-      <div class="resource-col">
+      <div class="resource-col" id="articles">
         <div class="resource-head reveal">
-          <span class="eyebrow">Blog</span>
           <h2 class="section-title">Articles</h2>
         </div>
-        <div class="article-list" id="contenu-articles" data-articles-container data-count="3"></div>
-        <a href="https://insaffr.wordpress.com/" target="_blank" rel="noopener" class="read-more article-more">Voir tous les articles →</a>
+        <div class="article-list">
+<!-- ARTICLES:START -->
+<a href="articles/lethique-des-affaires-en-islam.html" class="article-row">
+  <div class="article-thumb"><img src="/insaf-finance/blog/transactions-ethiques-2.webp" alt="" loading="lazy"></div>
+  <div class="article-body">
+    <span class="video-badge">22 oct. 2024</span>
+    <h4>L’Éthique des Affaires en Islam</h4>
+    <span class="read-more">Lire l'article →</span>
+  </div>
+</a>
+<a href="articles/bayt-al-mal-le-tresor-public-du-califat.html" class="article-row">
+  <div class="article-thumb"><img src="/insaf-finance/blog/bayt-al-mal-1.webp" alt="" loading="lazy"></div>
+  <div class="article-body">
+    <span class="video-badge">18 sept. 2024</span>
+    <h4>Bayt Al Mal : Le Trésor Public du Califat</h4>
+    <span class="read-more">Lire l'article →</span>
+  </div>
+</a>
+<a href="articles/fondements-et-modernite-de-la-finance-islamique.html" class="article-row">
+  <div class="article-thumb"><img src="/insaf-finance/blog/shariah-council-with-white-clothes-2.webp" alt="" loading="lazy"></div>
+  <div class="article-body">
+    <span class="video-badge">8 sept. 2024</span>
+    <h4>Des Sources Scripturaires aux Pratiques Financières Contemporaines</h4>
+    <span class="read-more">Lire l'article →</span>
+  </div>
+</a>
+<!-- ARTICLES:END -->
+        </div>
+        <a href="blog.html" class="read-more article-more">Voir tous les articles →</a>
       </div>
     </div>
   </div>
@@ -148,6 +178,6 @@
     </form>
   </div>
 </div>
-
+
 </body>
 </html>
