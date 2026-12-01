@@ -7,12 +7,12 @@
 <meta name="description" content="Passe à l'action avec nos simulateurs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/insaf-finance/assets/favicon-9lpOc95X.png">
 <link rel="apple-touch-icon" href="/insaf-finance/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/insaf-finance/assets/outils-riSoOCAM.js"></script>
-  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-D6BrY_F_.js">
-  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-wSfLSyDm.css">
+  <script type="module" crossorigin src="/insaf-finance/assets/outils-6jSqMqJC.js"></script>
+  <link rel="modulepreload" crossorigin href="/insaf-finance/assets/main-wGXiODOJ.js">
+  <link rel="stylesheet" crossorigin href="/insaf-finance/assets/main-CCihLlpZ.css">
 </head>
 <body data-page="outils">
 
@@ -38,30 +38,52 @@
   </div>
 </header>
 
-<section class="tool-hero has-grain">
-  <span class="blob blob-green" style="width:180px;height:180px;top:-50px;right:5%;"></span>
+<section class="hero hero-outils">
+  <video class="hero-video" autoplay muted loop playsinline poster="/insaf-finance/assets/outils-bg-DcHB5-V0.webp">
+    <source src="/insaf-finance/assets/outils-bg-DIJaazMp.mp4" type="video/mp4">
+  </video>
   <div class="container">
-    <span class="eyebrow">Simulateurs</span>
-    <h1>Les outils INSAF</h1>
-    <p class="section-sub">Passe à l'action avec nos simulateurs.</p>
+    <div class="hero-copy hero-text-in hero-copy-centered">
+      <h1>Les outils INSAF</h1>
+      <p class="hero-sub">Des simulateurs simples pour passer de l'idée à l'action.</p>
+      <div class="hero-ctas">
+        <a href="#outils" class="btn btn-primary btn-lg">Choisir un outil</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="simulateur">
+<section class="simulateur" id="outils">
   <div class="container">
-    <div class="tool-switcher">
-      <label for="tool-select">Choisis ton simulateur</label>
-      <div class="tool-select-wrap">
-        <select id="tool-select" class="tool-select">
-          <option value="per">Simulateur PER : avantage fiscal</option>
-          <option value="capi">Simulateur de capitalisation</option>
-          <option value="tmi">Simulateur de TMI : tranches d'imposition</option>
-        </select>
-      </div>
+    <!--
+      Pour ouvrir un nouvel outil : retire `disabled` et la classe `is-soon` de sa tuile,
+      remplace le badge « Bientôt disponible » par « Disponible » et ajoute (ou affiche) son panneau #panel-<data-tool>.
+    -->
+    <div class="tool-tiles" role="group" aria-label="Choisis ton outil">
+      <button type="button" class="tool-tile is-selected" data-tool="capi" aria-pressed="true">
+        <span class="tool-tile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20.5 7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5.5v5.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="tool-tile-name">Simulateur de capitalisation</span>
+        <span class="tool-tile-status is-live">Disponible</span>
+      </button>
+      <button type="button" class="tool-tile is-soon" data-tool="per" disabled aria-disabled="true">
+        <span class="tool-tile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v2M4.5 12a7.5 7.5 0 0 1 15 0H4.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v6a2 2 0 0 1-4 0" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="tool-tile-name">Simulateur PER</span>
+        <span class="tool-tile-status">Bientôt disponible</span>
+      </button>
+      <button type="button" class="tool-tile is-soon" data-tool="tmi" disabled aria-disabled="true">
+        <span class="tool-tile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.5 5.5 5.5 18.5" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.3" stroke-width="1.8"/><circle cx="16.5" cy="16.5" r="2.3" stroke-width="1.8"/></svg></span>
+        <span class="tool-tile-name">Simulateur TMI</span>
+        <span class="tool-tile-status">Bientôt disponible</span>
+      </button>
+      <button type="button" class="tool-tile is-soon" data-tool="zakat" disabled aria-disabled="true">
+        <span class="tool-tile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="tool-tile-name">Simulateur de Zakat</span>
+        <span class="tool-tile-status">Bientôt disponible</span>
+      </button>
     </div>
 
     <!-- ============ PANEL 1 : SIMULATEUR PER ============ -->
-    <div class="tool-panel active" id="panel-per">
+    <div class="tool-panel" id="panel-per">
       <div class="simulateur-card">
         <div class="simulateur-header">
           <h2>Simulateur PER : calcule ton avantage fiscal</h2>
@@ -196,7 +218,7 @@
     </div>
 
     <!-- ============ PANEL 2 : SIMULATEUR DE CAPITALISATION ============ -->
-    <div class="tool-panel" id="panel-capi">
+    <div class="tool-panel active" id="panel-capi">
       <div class="simulateur-card">
         <div class="simulateur-header">
           <h2>Simulateur de capitalisation : intérêts composés</h2>
@@ -346,13 +368,6 @@
       </div>
     </div>
 
-    <div class="coming-soon-grid" style="grid-template-columns: 1fr; max-width: 460px; margin: 0 auto;">
-      <div class="coming-soon-card">
-        <h3>Calculateur de Zakat</h3>
-        <p>Estime ta zakat sur l'épargne et les actifs.</p>
-        <span class="coming-soon-pill">Bientôt disponible</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -425,9 +440,16 @@
 </div>
 
 <script>
-  document.getElementById('tool-select').addEventListener('change', (e) => {
-    document.querySelectorAll('.tool-panel').forEach((panel) => panel.classList.remove('active'));
-    document.getElementById(`panel-${e.target.value}`).classList.add('active');
+  document.querySelectorAll('.tool-tile:not(:disabled)').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      document.querySelectorAll('.tool-tile').forEach((other) => {
+        const selected = other === tile;
+        other.classList.toggle('is-selected', selected);
+        other.setAttribute('aria-pressed', String(selected));
+      });
+      document.querySelectorAll('.tool-panel').forEach((panel) => panel.classList.remove('active'));
+      document.getElementById(`panel-${tile.dataset.tool}`).classList.add('active');
+    });
   });
 </script>
 </body>
