@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/favicon-9lpOc95X.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/assets/outils-3sIAhSTz.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/main-DT2Y3Fr8.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-BFqzNzA0.css">
+  <script type="module" crossorigin src="/assets/outils-D3toWY6K.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-BIwUx6n2.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-CKQajZjf.css">
 </head>
 <body data-page="outils">
 
@@ -419,9 +419,11 @@
   <div class="modal">
     <button class="modal-close" aria-label="Fermer">×</button>
     <h3>Vos résultats sont prêts 🌱</h3>
-    <p>Entre ton email pour accéder à ta simulation. Tu recevras aussi nos conseils finance chaque semaine.</p>
+    <p>Indique ton prénom, ton nom et ton email pour accéder à ta simulation. Tu recevras aussi nos conseils finance chaque semaine.</p>
     <form>
-      <input type="email" required placeholder="ton@email.com" aria-label="Adresse email">
+      <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+      <input type="text" name="lastName" required placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+      <input type="email" name="email" required placeholder="ton@email.com" aria-label="Adresse email" autocomplete="email">
       <button type="submit" class="btn btn-gold btn-block">Voir mes résultats</button>
     </form>
   </div>
