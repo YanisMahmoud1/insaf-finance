@@ -9,11 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/favicon-9lpOc95X.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/assets/videos-7a1ibyvr.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/main-BO7ZfIji.js">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-COQ0Q9JV.png">
+  <script type="module" crossorigin src="/assets/videos-C5kApY_f.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-B66OqkSf.js">
   <link rel="modulepreload" crossorigin href="/assets/youtube-BIY0NseY.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-DdBrVCQQ.css">
+  <link rel="modulepreload" crossorigin href="/assets/budget-CR4TPdfC.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-CqmdsBGQ.css">
 </head>
 <body data-page="videos">
 
@@ -48,7 +49,7 @@
       <h1>Vidéos</h1>
       <p class="hero-sub">Décryptages clairs sur la gestion de patrimoine et la finance islamique.</p>
       <div class="hero-ctas">
-        <a href="#latest" class="btn btn-primary btn-lg">Voir les dernières vidéos ↓</a>
+        <a href="#latest" class="btn btn-primary btn-lg">Voir les dernières vidéos</a>
         <a href="#newsletter" class="btn btn-outline btn-lg">Être prévenu des sorties</a>
       </div>
     </div>
@@ -62,6 +63,20 @@
     </div>
     <div class="video-grid" id="latest-videos"></div>
     <div class="more-wrap"><button class="btn btn-outline" type="button" id="latest-more" hidden>Voir plus</button></div>
+  </div>
+</section>
+
+<section class="free-resource" id="budget">
+  <div class="container">
+    <div class="free-resource-card reveal">
+      <span class="free-resource-label">Ressource gratuite</span>
+      <h2>Le tableau pour reprendre la main sur ton budget</h2>
+      <p>Le fichier présenté dans notre dernière vidéo. Quatre étapes pour voir où va ton argent, fixer ton budget, te payer en premier et chiffrer ton objectif. Tout se calcule tout seul, sur Excel ou Google Sheets.</p>
+      <div class="free-resource-actions">
+        <button class="btn btn-primary btn-lg" type="button" data-budget-open>Télécharger le tableau</button>
+        <a class="read-more" id="budget-video-link" href="#" target="_blank" rel="noopener" hidden>Voir la vidéo</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -161,5 +176,19 @@
 </footer>
 
 
+<div class="modal-overlay" id="budget-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title">
+    <button class="modal-close" type="button" aria-label="Fermer">×</button>
+    <h3 id="budget-modal-title">Télécharger le tableau budget</h3>
+    <p>Indique ton prénom, ton nom et ton email : le téléchargement démarre dès ton inscription à la newsletter.</p>
+    <form novalidate>
+      <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+      <input type="text" name="lastName" required placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+      <input type="email" name="email" required placeholder="ton@email.com" aria-label="Adresse email" autocomplete="email">
+      <label class="consent"><input type="checkbox" name="consent" required><span>J'accepte de recevoir la newsletter INSAF Finance par email. Je peux me désinscrire à tout moment. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span></label>
+      <button type="submit" class="btn btn-gold btn-block">Télécharger le tableau</button>
+    </form>
+  </div>
+</div>
 </body>
 </html>
