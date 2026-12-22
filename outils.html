@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/favicon-9lpOc95X.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/assets/outils-BK-ZqsF0.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/main-BPBVEDwE.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-BmadOzzz.css">
+  <script type="module" crossorigin src="/assets/outils-B8hxXmAS.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-12T3viMZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-DvKEBPMl.css">
 </head>
 <body data-page="outils">
 
@@ -301,7 +301,7 @@
     </div>
 
     <!-- ============ PANEL : FISCALITÉ DE L'OR ============ -->
-    <div class="tool-panel" id="panel-or">
+    <div class="tool-panel or-editorial" id="panel-or">
       <div class="simulateur-card">
         <div class="simulateur-header">
           <h2>Fiscalité de l'or : quel régime te coûte le moins cher ?</h2>
@@ -309,8 +309,8 @@
         </div>
 
         <form id="or-form" novalidate>
-          <fieldset class="form-group or-field or-first">
-            <legend>Où en es-tu ?</legend>
+          <fieldset class="or-field or-profile">
+            <legend class="sr-only">Où en es-tu ?</legend>
                 <div class="radio-group">
                   <label class="radio-pill"><input type="radio" name="or-profil" value="detient" checked><span>J’ai déjà de l’or</span></label>
                   <label class="radio-pill"><input type="radio" name="or-profil" value="projet"><span>Je veux investir dans l’or</span></label>
@@ -320,7 +320,10 @@
           <div class="form-grid" data-or-branch="detient">
             <div class="form-col">
               <fieldset class="form-group or-field">
-                <legend>Qu’est-ce que tu détiens ?</legend>
+                <legend><span>Qu’est-ce que tu détiens ?</span>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-actif" aria-label="En savoir plus : Qu’est-ce que tu détiens ?">i</button>
+                  <div class="info-pop" id="tip-actif" role="note"><p>La fiscalité dépend de la nature de l’objet. Les lingots et les pièces frappées après 1800 sont des métaux précieux. Les bijoux et les pièces plus anciennes relèvent des objets. L’or papier est un titre détenu sur un compte-titres.</p></div>
+                </legend>
                 <div class="radio-group">
                   <label class="radio-pill"><input type="radio" name="or-actif" value="metal" checked><span>Lingots ou pièces (après 1800)</span></label>
                   <label class="radio-pill"><input type="radio" name="or-actif" value="bijoux"><span>Bijoux en or</span></label>
@@ -329,22 +332,30 @@
                 </div>
               </fieldset>
               <fieldset class="form-group or-field" data-or-physical>
-                <legend>Comment l’as-tu obtenu ?</legend>
+                <legend><span>Comment l’as-tu obtenu ?</span>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-origine" aria-label="En savoir plus : Comment l’as-tu obtenu ?">i</button>
+                  <div class="info-pop" id="tip-origine" role="note"><p>Pour un héritage ou une donation, le prix retenu est la valeur déclarée à l’administration, et la durée de détention repart de la date de transmission.</p></div>
+                </legend>
                 <div class="radio-group">
                   <label class="radio-pill"><input type="radio" name="or-origine" value="achat" checked><span>Je l’ai acheté</span></label>
                   <label class="radio-pill"><input type="radio" name="or-origine" value="heritage"><span>Héritage ou donation</span></label>
                 </div>
               </fieldset>
               <fieldset class="form-group or-field" data-or-physical>
-                <legend>As-tu un justificatif ?</legend>
+                <legend><span>As-tu un justificatif ?</span>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-preuve" aria-label="En savoir plus : As-tu un justificatif ?">i</button>
+                  <div class="info-pop" id="tip-preuve" role="note"><p id="or-proof-hint"></p><p>Sans justificatif, seule la taxe forfaitaire s’applique, sauf si tu peux prouver plus de 22 ans de détention.</p></div>
+                </legend>
                 <div class="radio-group">
                   <label class="radio-pill"><input type="radio" name="or-preuve" value="oui" checked><span>Oui</span></label>
                   <label class="radio-pill"><input type="radio" name="or-preuve" value="non"><span>Non</span></label>
                 </div>
-                <p class="hint" id="or-proof-hint"></p>
               </fieldset>
               <fieldset class="form-group or-field" data-or-noproof hidden>
-                <legend>Peux-tu prouver que tu le détiens depuis plus de 22 ans ?</legend>
+                <legend><span>Peux-tu prouver que tu le détiens depuis plus de 22 ans ?</span>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-22" aria-label="En savoir plus : Peux-tu prouver que tu le détiens depuis plus de 22 ans ?">i</button>
+                  <div class="info-pop" id="tip-22" role="note"><p>Au-delà de 22 ans, l’option pour les plus-values ne coûte rien. La preuve doit porter sur l’objet précis : ancien bordereau, acte, expertise ou écrit daté qui le désigne.</p></div>
+                </legend>
                 <div class="radio-group">
                   <label class="radio-pill"><input type="radio" name="or-22" value="non" checked><span>Non</span></label>
                   <label class="radio-pill"><input type="radio" name="or-22" value="oui"><span>Oui</span></label>
@@ -353,25 +364,44 @@
             </div>
             <div class="form-col">
               <div class="form-group">
-                <label for="or-vente">Prix de vente aujourd’hui (€)</label>
-                <input type="number" id="or-vente" min="0" step="100" placeholder="0">
-                <p class="hint">Pour des bijoux ou des pièces anciennes, indique le prix d’un seul objet (ou d’un ensemble, comme une parure).</p>
+                <div class="field-head">
+                  <label for="or-vente">Prix de vente aujourd’hui (€)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-vente" aria-label="En savoir plus : Prix de vente aujourd’hui (€)">i</button>
+                  <div class="info-pop" id="tip-or-vente" role="note"><p>Le prix que te propose l’acheteur, avant ses frais. Pour des bijoux ou des pièces anciennes, indique un seul objet (ou un ensemble, comme une parure) : le seuil de 5 000 € s’apprécie ainsi.</p></div>
+                </div>
+                <input type="number" id="or-vente" min="0" step="100" inputmode="decimal" placeholder="0">
               </div>
               <div class="form-group" data-or-proof>
-                <label for="or-achat">Prix d’achat (€)</label>
-                <input type="number" id="or-achat" min="0" step="100" placeholder="0">
+                <div class="field-head">
+                  <label for="or-achat">Prix d’achat (€)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-achat" aria-label="En savoir plus : Prix d’achat (€)">i</button>
+                  <div class="info-pop" id="tip-or-achat" role="note"><p>Le montant écrit sur ta facture, ou la valeur déclarée lors de la succession ou de la donation.</p></div>
+                </div>
+                <input type="number" id="or-achat" min="0" step="100" inputmode="decimal" placeholder="0">
               </div>
               <div class="form-group" data-or-proof data-or-physical>
-                <label for="or-date" id="or-date-label">Date d’achat</label>
+                <div class="field-head">
+                  <label for="or-date" id="or-date-label">Date d’achat</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-date" aria-label="En savoir plus : Date">i</button>
+                  <div class="info-pop" id="tip-or-date" role="note"><p>Elle fixe l’abattement : 5 % par année complète au-delà de la deuxième.</p></div>
+                </div>
                 <input type="date" id="or-date">
               </div>
               <div class="form-group" data-or-proof>
-                <label for="or-frais-achat">Frais d’achat justifiés (€, facultatif)</label>
-                <input type="number" id="or-frais-achat" min="0" step="100" placeholder="0">
+                <div class="field-head">
+                  <label for="or-frais-achat">Frais d’achat justifiés (€)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-frais-achat" aria-label="En savoir plus : Frais d’achat justifiés (€)">i</button>
+                  <div class="info-pop" id="tip-or-frais-achat" role="note"><p>Facultatif. Commissions et frais prouvés par un document, en plus du prix. Ils réduisent la plus-value. Aucun forfait n’est admis.</p></div>
+                </div>
+                <input type="number" id="or-frais-achat" min="0" step="100" inputmode="decimal" placeholder="0">
               </div>
               <div class="form-group">
-                <label for="or-frais-vente">Frais de vente (€, facultatif)</label>
-                <input type="number" id="or-frais-vente" min="0" step="10" placeholder="0">
+                <div class="field-head">
+                  <label for="or-frais-vente">Frais de vente (€)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-frais-vente" aria-label="En savoir plus : Frais de vente (€)">i</button>
+                  <div class="info-pop" id="tip-or-frais-vente" role="note"><p>Facultatif. La commission de l’acheteur est souvent de 2 à 5 % pour des pièces ou des lingotins.</p></div>
+                </div>
+                <input type="number" id="or-frais-vente" min="0" step="10" inputmode="decimal" placeholder="0">
               </div>
             </div>
           </div>
@@ -379,36 +409,71 @@
           <div class="form-grid" data-or-branch="projet" hidden>
             <div class="form-col">
               <div class="form-group">
-                <label for="or-montant">Somme à investir (€)</label>
-                <input type="number" id="or-montant" min="0" step="500" value="10000">
+                <div class="field-head">
+                  <label for="or-montant">Somme à investir (€)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-montant" aria-label="En savoir plus : Somme à investir (€)">i</button>
+                  <div class="info-pop" id="tip-or-montant" role="note"><p>Tout ce que tu débourses, prime et frais compris.</p></div>
+                </div>
+                <input type="number" id="or-montant" min="0" step="500" inputmode="decimal" value="10000">
               </div>
               <div class="form-group">
-                <label for="or-duree">Durée envisagée <span class="slider-value" id="or-duree-value">10 ans</span></label>
+                <div class="field-head">
+                  <label for="or-duree">Durée envisagée</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-duree" aria-label="En savoir plus : Durée envisagée">i</button>
+                  <div class="info-pop" id="tip-or-duree" role="note"><p>Le nombre d’années pendant lesquelles tu penses conserver ton or avant de le revendre. L’or physique avec facture est exonéré au bout de 22 ans.</p></div>
+                  <span class="slider-value" id="or-duree-value">10 ans</span>
+                </div>
                 <input type="range" id="or-duree" min="1" max="30" step="1" value="10">
               </div>
               <div class="form-group">
-                <label for="or-hausse">Évolution annuelle du cours (hypothèse) <span class="slider-value" id="or-hausse-value">4 %</span></label>
+                <div class="field-head">
+                  <label for="or-hausse">Évolution annuelle du cours (hypothèse)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-hausse" aria-label="En savoir plus : Évolution du cours">i</button>
+                  <div class="info-pop" id="tip-or-hausse" role="note"><p><strong>Hausse moyenne de l'or par an</strong>, sur les périodes passées :</p>
+                    <table>
+                      <tr><th>Période</th><th>En euros</th><th>En dollars</th></tr>
+                      <tr><td>5 ans</td><td>20,4 %</td><td>19,8 %</td></tr>
+                      <tr><td>10 ans</td><td>13,1 %</td><td>13,5 %</td></tr>
+                      <tr><td>20 ans</td><td>11,0 %</td><td>10,5 %</td></tr>
+                      <tr><td>30 ans</td><td>avant l'euro</td><td>8,5 %</td></tr>
+                      <tr><td>50 ans</td><td>avant l'euro</td><td>7,4 %</td></tr>
+                    </table>
+                    <p>Ces moyennes se terminent sur une année de cours très élevés : elles ne disent rien de l'avenir. Entre 1980 et 2001, le cours annuel moyen en dollars a été divisé par plus de deux.</p>
+                    <p class="info-src">Moyennes annuelles jusqu'à novembre 2026 (Banque mondiale), converties en euros au taux de la BCE.</p></div>
+                  <span class="slider-value" id="or-hausse-value">4 %</span>
+                </div>
                 <input type="range" id="or-hausse" min="-3" max="10" step="0.5" value="4">
-                <p class="hint">Personne ne connaît le cours futur de l’or : teste plusieurs scénarios, baisse comprise.</p>
               </div>
             </div>
             <div class="form-col">
               <div class="form-group">
-                <label for="or-prime">Frais et prime à l’achat, or physique (%)</label>
-                <input type="number" id="or-prime" min="0" step="0.5" value="4">
+                <div class="field-head">
+                  <label for="or-prime">Frais et prime à l’achat, or physique (%)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-prime" aria-label="En savoir plus : Frais et prime à l’achat, or physique (%)">i</button>
+                  <div class="info-pop" id="tip-or-prime" role="note"><p>L’écart entre le prix que tu paies et la valeur de l’or contenu : fabrication, marge du vendeur et demande.</p><p>Couramment : 1 à 3 % pour un lingot de 100 g à 1 kg, 3 à 9 % pour des pièces, jusqu’à 18 % pour des lingotins de quelques grammes.</p></div>
+                </div>
+                <input type="number" id="or-prime" min="0" step="0.5" inputmode="decimal" value="4">
               </div>
               <div class="form-group">
-                <label for="or-revente">Frais à la revente, or physique (%)</label>
-                <input type="number" id="or-revente" min="0" step="0.5" value="2">
+                <div class="field-head">
+                  <label for="or-revente">Frais à la revente, or physique (%)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-revente" aria-label="En savoir plus : Frais à la revente, or physique (%)">i</button>
+                  <div class="info-pop" id="tip-or-revente" role="note"><p>La commission retenue par celui qui te rachète l’or.</p><p>Couramment : 2 à 5 %. Elle varie d’un comptoir à l’autre, compare avant de vendre.</p></div>
+                </div>
+                <input type="number" id="or-revente" min="0" step="0.5" inputmode="decimal" value="2">
               </div>
               <div class="form-group">
-                <label for="or-annuels">Frais annuels, or papier (%)</label>
-                <input type="number" id="or-annuels" min="0" step="0.05" value="0.3">
+                <div class="field-head">
+                  <label for="or-annuels">Frais annuels, or papier (%)</label>
+                  <button type="button" class="info-dot" aria-expanded="false" aria-controls="tip-or-annuels" aria-label="En savoir plus : Frais annuels, or papier (%)">i</button>
+                  <div class="info-pop" id="tip-or-annuels" role="note"><p>Les frais de gestion prélevés chaque année par le fonds (ETC), qui couvrent notamment le stockage et l’assurance.</p><p>Couramment : 0,12 à 0,39 % par an, hors frais de courtage.</p><p>Pour l’or physique, un coffre ou une assurance coûtent aussi quelque chose : ce n’est pas compté ici.</p></div>
+                </div>
+                <input type="number" id="or-annuels" min="0" step="0.05" inputmode="decimal" value="0.3">
               </div>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-gold btn-block btn-lg">Comparer les fiscalités</button>
+          <button type="submit" class="btn btn-primary btn-lg or-submit">Comparer les fiscalités</button>
         </form>
       </div>
 
@@ -416,7 +481,7 @@
         <div class="simulateur-card">
           <h2>Ton comparatif</h2>
           <p class="or-verdict" id="or-verdict" aria-live="polite"></p>
-          <div class="or-cards" id="or-cards"></div>
+          <div class="or-rows" id="or-cards"></div>
 
           <div class="chart-wrap" id="or-chart-wrap">
             <p class="or-chart-title" id="or-chart-title"></p>
@@ -432,7 +497,7 @@
             <h4>Les règles appliquées</h4>
             <ul>
               <li><strong>Taxe forfaitaire</strong> (régime par défaut) : 11,5 % du prix de vente pour les lingots et pièces d’après 1800, même sans gain. 6,5 % pour les bijoux et pièces d’avant 1800, exonérés jusqu’à 5 000 € par objet.</li>
-              <li><strong>Option pour les plus-values</strong> : 36,2 % sur le gain seulement, avec un abattement de 5 % par année de détention après la deuxième, soit une exonération au bout de 22 ans. Elle exige une preuve de la date et du prix (ou de 22 ans de détention) et un objet identifiable.</li>
+              <li><strong>Option pour les plus-values</strong> : 19 % d’impôt et 17,2 % de prélèvements sociaux, sur le gain seulement. L’abattement de 5 % par année après la deuxième réduit les deux, jusqu’à une exonération totale au bout de 22 ans (à la différence de l’immobilier, où les prélèvements sociaux courent jusqu’à 30 ans). Elle exige une preuve de la date et du prix (ou de 22 ans de détention) et un objet identifiable.</li>
               <li><strong>Or papier</strong> sur compte-titres : flat tax de 31,4 % sur la plus-value, sans abattement pour la durée.</li>
             </ul>
             <p>Sources : <a href="https://bofip.impots.gouv.fr/bofip/4151-PGP.html/identifiant=BOI-RPPM-PVBMC-20-10-20181231" target="_blank" rel="noopener">taxe forfaitaire (BOFiP)</a>, <a href="https://bofip.impots.gouv.fr/bofip/4161-PGP.html" target="_blank" rel="noopener">option (BOFiP)</a>, <a href="https://www.impots.gouv.fr/formulaire/2048-m-sd/pvi-cessions-biens-meubles-ou-parts-de-societes" target="_blank" rel="noopener">formulaire 2048-M</a>, <a href="https://www.impots.gouv.fr/particulier/questions/jai-realise-une-plus-value-mobiliere-comment-est-elle-imposee" target="_blank" rel="noopener">plus-values sur titres (impots.gouv.fr)</a>.</p>
@@ -594,7 +659,7 @@
 <div class="modal-overlay" id="or-modal">
   <div class="modal">
     <button class="modal-close" aria-label="Fermer">×</button>
-    <h3>Vos résultats sont prêts 🌱</h3>
+    <h3>Vos résultats sont prêts</h3>
     <p>Les résultats sont réservés aux inscrits. Inscris-toi pour les voir et recevoir nos conseils finance par email.</p>
     <form>
       <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
