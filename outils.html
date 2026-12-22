@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/favicon-9lpOc95X.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-COQ0Q9JV.png">
-  <script type="module" crossorigin src="/assets/outils-DfJaIXNj.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/main-CXljrNl2.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-wJ58RpFH.css">
+  <script type="module" crossorigin src="/assets/outils-BK-ZqsF0.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-BPBVEDwE.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-BmadOzzz.css">
 </head>
 <body data-page="outils">
 
@@ -63,6 +63,11 @@
       <button type="button" class="tool-tile is-selected" data-tool="capi" aria-pressed="true">
         <span class="tool-tile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20.5 7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5.5v5.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="tool-tile-name">Simulateur de capitalisation</span>
+        <span class="tool-tile-status is-live">Disponible</span>
+      </button>
+      <button type="button" class="tool-tile" data-tool="or" aria-pressed="false">
+        <span class="tool-tile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 7h7l1.5 5H7l1.5-5ZM4 13.5h7l1.5 5h-10l1.5-5ZM13 13.5h7l1.5 5h-10l1.5-5Z" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <span class="tool-tile-name">Fiscalité de l'or</span>
         <span class="tool-tile-status is-live">Disponible</span>
       </button>
       <button type="button" class="tool-tile is-soon" data-tool="per" disabled aria-disabled="true">
@@ -295,6 +300,154 @@
       </div>
     </div>
 
+    <!-- ============ PANEL : FISCALITÉ DE L'OR ============ -->
+    <div class="tool-panel" id="panel-or">
+      <div class="simulateur-card">
+        <div class="simulateur-header">
+          <h2>Fiscalité de l'or : quel régime te coûte le moins cher ?</h2>
+          <p>Que tu en possèdes déjà ou que tu prévoies d'en acheter, compare les trois façons dont l'or est imposé en France.</p>
+        </div>
+
+        <form id="or-form" novalidate>
+          <fieldset class="form-group or-field or-first">
+            <legend>Où en es-tu ?</legend>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="or-profil" value="detient" checked><span>J’ai déjà de l’or</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-profil" value="projet"><span>Je veux investir dans l’or</span></label>
+                </div>
+          </fieldset>
+
+          <div class="form-grid" data-or-branch="detient">
+            <div class="form-col">
+              <fieldset class="form-group or-field">
+                <legend>Qu’est-ce que tu détiens ?</legend>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="or-actif" value="metal" checked><span>Lingots ou pièces (après 1800)</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-actif" value="bijoux"><span>Bijoux en or</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-actif" value="ancien"><span>Pièces d’avant 1800</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-actif" value="papier"><span>Or papier (ETF, ETC)</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="form-group or-field" data-or-physical>
+                <legend>Comment l’as-tu obtenu ?</legend>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="or-origine" value="achat" checked><span>Je l’ai acheté</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-origine" value="heritage"><span>Héritage ou donation</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="form-group or-field" data-or-physical>
+                <legend>As-tu un justificatif ?</legend>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="or-preuve" value="oui" checked><span>Oui</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-preuve" value="non"><span>Non</span></label>
+                </div>
+                <p class="hint" id="or-proof-hint"></p>
+              </fieldset>
+              <fieldset class="form-group or-field" data-or-noproof hidden>
+                <legend>Peux-tu prouver que tu le détiens depuis plus de 22 ans ?</legend>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="or-22" value="non" checked><span>Non</span></label>
+                  <label class="radio-pill"><input type="radio" name="or-22" value="oui"><span>Oui</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="form-col">
+              <div class="form-group">
+                <label for="or-vente">Prix de vente aujourd’hui (€)</label>
+                <input type="number" id="or-vente" min="0" step="100" placeholder="0">
+                <p class="hint">Pour des bijoux ou des pièces anciennes, indique le prix d’un seul objet (ou d’un ensemble, comme une parure).</p>
+              </div>
+              <div class="form-group" data-or-proof>
+                <label for="or-achat">Prix d’achat (€)</label>
+                <input type="number" id="or-achat" min="0" step="100" placeholder="0">
+              </div>
+              <div class="form-group" data-or-proof data-or-physical>
+                <label for="or-date" id="or-date-label">Date d’achat</label>
+                <input type="date" id="or-date">
+              </div>
+              <div class="form-group" data-or-proof>
+                <label for="or-frais-achat">Frais d’achat justifiés (€, facultatif)</label>
+                <input type="number" id="or-frais-achat" min="0" step="100" placeholder="0">
+              </div>
+              <div class="form-group">
+                <label for="or-frais-vente">Frais de vente (€, facultatif)</label>
+                <input type="number" id="or-frais-vente" min="0" step="10" placeholder="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid" data-or-branch="projet" hidden>
+            <div class="form-col">
+              <div class="form-group">
+                <label for="or-montant">Somme à investir (€)</label>
+                <input type="number" id="or-montant" min="0" step="500" value="10000">
+              </div>
+              <div class="form-group">
+                <label for="or-duree">Durée envisagée <span class="slider-value" id="or-duree-value">10 ans</span></label>
+                <input type="range" id="or-duree" min="1" max="30" step="1" value="10">
+              </div>
+              <div class="form-group">
+                <label for="or-hausse">Évolution annuelle du cours (hypothèse) <span class="slider-value" id="or-hausse-value">4 %</span></label>
+                <input type="range" id="or-hausse" min="-3" max="10" step="0.5" value="4">
+                <p class="hint">Personne ne connaît le cours futur de l’or : teste plusieurs scénarios, baisse comprise.</p>
+              </div>
+            </div>
+            <div class="form-col">
+              <div class="form-group">
+                <label for="or-prime">Frais et prime à l’achat, or physique (%)</label>
+                <input type="number" id="or-prime" min="0" step="0.5" value="4">
+              </div>
+              <div class="form-group">
+                <label for="or-revente">Frais à la revente, or physique (%)</label>
+                <input type="number" id="or-revente" min="0" step="0.5" value="2">
+              </div>
+              <div class="form-group">
+                <label for="or-annuels">Frais annuels, or papier (%)</label>
+                <input type="number" id="or-annuels" min="0" step="0.05" value="0.3">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg">Comparer les fiscalités</button>
+        </form>
+      </div>
+
+      <div class="results-section" id="or-results-section">
+        <div class="simulateur-card">
+          <h2>Ton comparatif</h2>
+          <p class="or-verdict" id="or-verdict" aria-live="polite"></p>
+          <div class="or-cards" id="or-cards"></div>
+
+          <div class="chart-wrap" id="or-chart-wrap">
+            <p class="or-chart-title" id="or-chart-title"></p>
+            <div class="or-chart-box"><canvas id="or-chart"></canvas></div>
+          </div>
+
+          <div class="info-box">
+            <h4>Ce que tu dois faire</h4>
+            <ul id="or-steps"></ul>
+          </div>
+
+          <div class="info-box">
+            <h4>Les règles appliquées</h4>
+            <ul>
+              <li><strong>Taxe forfaitaire</strong> (régime par défaut) : 11,5 % du prix de vente pour les lingots et pièces d’après 1800, même sans gain. 6,5 % pour les bijoux et pièces d’avant 1800, exonérés jusqu’à 5 000 € par objet.</li>
+              <li><strong>Option pour les plus-values</strong> : 36,2 % sur le gain seulement, avec un abattement de 5 % par année de détention après la deuxième, soit une exonération au bout de 22 ans. Elle exige une preuve de la date et du prix (ou de 22 ans de détention) et un objet identifiable.</li>
+              <li><strong>Or papier</strong> sur compte-titres : flat tax de 31,4 % sur la plus-value, sans abattement pour la durée.</li>
+            </ul>
+            <p>Sources : <a href="https://bofip.impots.gouv.fr/bofip/4151-PGP.html/identifiant=BOI-RPPM-PVBMC-20-10-20181231" target="_blank" rel="noopener">taxe forfaitaire (BOFiP)</a>, <a href="https://bofip.impots.gouv.fr/bofip/4161-PGP.html" target="_blank" rel="noopener">option (BOFiP)</a>, <a href="https://www.impots.gouv.fr/formulaire/2048-m-sd/pvi-cessions-biens-meubles-ou-parts-de-societes" target="_blank" rel="noopener">formulaire 2048-M</a>, <a href="https://www.impots.gouv.fr/particulier/questions/jai-realise-une-plus-value-mobiliere-comment-est-elle-imposee" target="_blank" rel="noopener">plus-values sur titres (impots.gouv.fr)</a>.</p>
+            <p class="note">Règles à jour au 22 décembre 2026 pour un particulier résident fiscal en France. Elles peuvent changer avec les lois de finances. Résultats indicatifs, qui ne constituent pas un conseil fiscal ou en investissement personnalisé.</p>
+            <p class="note">Or papier et finance islamique : tous les produits ne se valent pas. Vérifie que le support est adossé à de l’or physique et validé par un comité charia.</p>
+          </div>
+
+          <div class="results-cta">
+            <p>Tu veux être accompagné pour intégrer l’or à ta stratégie ?</p>
+            <a href="https://go.perenys.com/insaf" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Investir maintenant</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ PANEL 3 : SIMULATEUR DE TMI ============ -->
     <div class="tool-panel" id="panel-tmi">
       <div class="simulateur-card">
@@ -424,6 +577,21 @@
 </div>
 
 <div class="modal-overlay" id="capi-modal">
+  <div class="modal">
+    <button class="modal-close" aria-label="Fermer">×</button>
+    <h3>Vos résultats sont prêts 🌱</h3>
+    <p>Les résultats sont réservés aux inscrits. Inscris-toi pour les voir et recevoir nos conseils finance par email.</p>
+    <form>
+      <input type="text" name="firstName" required placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+      <input type="text" name="lastName" required placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+      <input type="email" name="email" required placeholder="ton@email.com" aria-label="Adresse email" autocomplete="email">
+      <label class="consent"><input type="checkbox" name="consent" required><span>J'accepte de recevoir la newsletter INSAF Finance par email. Je peux me désinscrire à tout moment. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span></label>
+      <button type="submit" class="btn btn-gold btn-block">M'inscrire et voir mes résultats</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="or-modal">
   <div class="modal">
     <button class="modal-close" aria-label="Fermer">×</button>
     <h3>Vos résultats sont prêts 🌱</h3>
